@@ -13,6 +13,7 @@ const C = {
   weekday: ["09:00","19:00"],          // Mon-Sat open, close (24-hour)
   sunday:  ["10:00","13:00"],          // use [] if closed on Sunday
   slots: ["09:00","10:00","11:00","12:00","16:00","17:00","18:00"],
+  formEndpoint: "",                    // booking form address (Phase 2)
   rating: "4.6",
   reviewCount: "30",                   // total Google reviews
   reviewsLink: "https://maps.app.goo.gl/PivxLhtL42AAx3TXA",  // Google reviews page
@@ -156,7 +157,7 @@ label{font-weight:600;color:var(--d);margin-top:8px}label i{color:#b3261e;font-s
 input,select{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #8fb4bd;border-radius:12px;background:#fff;color:var(--d);font:1rem Figtree,sans-serif}
 ::placeholder{color:#506a75}
 .err{color:#b3261e;font-size:.85rem;min-height:1.2em}
-.tally{min-height:500px}iframe{width:100%;height:260px;border:0;border-radius:18px}
+iframe{width:100%;height:260px;border:0;border-radius:18px}
 footer{border-top:1px solid #cde}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:#fff;box-shadow:0 -4px 16px #05404f1a;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
 .bottom a{flex:1;display:grid;justify-items:center;align-content:center;min-height:50px;font-size:.7rem;color:var(--x)}
@@ -278,6 +279,51 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
 .wafall{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0 18px;text-align:center}
 .wafall a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 16px;border:2px solid #1faf54;border-radius:30px;background:#fff;color:#127a3a;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}
 .wafall svg{width:18px;height:18px;flex:none}
+#bf{margin:18px 0 8px;display:flex;flex-direction:column;gap:0;font:inherit}#bf>p{margin-top:4px}#bf h3,#bok h3{font-size:1.3rem}
+#bf input{border-color:color-mix(in srgb,var(--t) 45%,white)}
+#bf label,#bf .lb{display:block;font-weight:700;color:var(--t);margin:16px 0 0;line-height:1.3}
+#bf label+input,#bf label+.ph91,#bf .lb+.set{margin-top:6px}#bf .err{min-height:0;line-height:1.3;margin-top:4px}#bf .err:empty{display:none}#bf>small{margin-top:8px}
+#bf .set{display:flex;flex-wrap:wrap;gap:8px}#bf .set[hidden]{display:none}
+#bf .pick{min-height:48px;padding:6px 14px;border:1.5px solid color-mix(in srgb,var(--t) 45%,white);border-radius:14px;background:white;color:var(--d);font:600 .9rem Figtree,system-ui,sans-serif;cursor:pointer}
+#bf .pick small{display:block;font-weight:400}
+#bf .pick[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+#bf .more{border-style:dashed;border-color:var(--t);background:var(--p)}#bf .more.has{background:var(--t);color:white}
+#bf .more::after{content:" ▾"}#bf .more[aria-expanded=true]::after{content:" ▴"}
+#bf .sub{padding:10px;border-radius:14px;background:var(--p);margin-top:8px}#bf .sub.shut{padding:0;background:none}#bf .sub.shut .pick:not([aria-pressed=true]){display:none}#bf .sub.shut:not(:has([aria-pressed=true])){display:none}
+#bf .other{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}#bf .other svg{width:18px;height:18px}
+#bf .other input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}
+#bf .other.on{background:var(--t);border-color:var(--t);color:white}
+#bf .ph91{position:relative;display:flex;align-items:center;min-height:50px;border:1.5px solid color-mix(in srgb,var(--t) 45%,white);border-radius:12px;background:white}
+#bf .ph91:focus-within{outline:2px solid var(--t)}
+#bf .code{flex:none;align-self:stretch;padding:0 10px;border:0;border-right:1.5px solid var(--p);background:none;color:var(--d);font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer}
+#bf .num-in{position:relative;flex:1;min-width:0;font:1rem/24px Figtree,system-ui,sans-serif;letter-spacing:.04em}
+#bf .num-in input{position:relative;width:100%;border:0;outline:0;background:none;padding:10px 12px;font:inherit;letter-spacing:inherit}
+#bf .ghost{position:absolute;left:12px;top:50%;translate:0 -50%;white-space:pre;color:color-mix(in srgb,var(--d) 55%,white);pointer-events:none}#bf .ghost i{font-style:normal;visibility:hidden}
+#bf .list{position:absolute;left:0;right:0;top:100%;z-index:9;margin-top:4px;padding:8px;background:white;border:1.5px solid var(--t);border-radius:12px;box-shadow:0 10px 24px color-mix(in srgb,var(--d) 20%,transparent)}
+#bf .list ul{list-style:none;max-height:220px;overflow:auto;margin-top:6px}#bf .list li button{width:100%;min-height:44px;padding:4px 8px;border:0;background:none;text-align:left;color:var(--d);font:inherit;cursor:pointer}
+#bf .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#bf .times p{grid-column:1/-1}
+#bf .btn{margin-top:16px;width:100%}#bf .btn:disabled{opacity:.7}
+#bf .spin{width:18px;height:18px;border:2px solid white;border-top-color:transparent;border-radius:50%;animation:bspin .7s linear infinite}
+#bf>small{text-align:center}
+#bok,#bfail{max-width:560px;margin:18px 0;padding:24px 16px;text-align:center;background:white;border-radius:18px;box-shadow:0 8px 24px color-mix(in srgb,var(--d) 12%,transparent);animation:bin .4s both}
+#bok p,#bfail p{margin:8px 0}
+#bok svg{width:110px;height:110px;margin:8px auto;overflow:visible;stroke-width:4;animation:bpop .3s .9s ease-out}
+#bok circle,#bok path{stroke-dasharray:1;animation:bdraw .6s ease-out both}
+#bok circle.c{stroke:var(--w);fill:color-mix(in srgb,var(--w) 10%,white)}
+#bok path{stroke:white;stroke-width:5;animation:bdraw .35s .6s ease-out both}
+#bok .disc{fill:var(--w);stroke:none;animation:bin .3s .5s both}
+#bok .ring{stroke:var(--w);stroke-width:1.5;stroke-dasharray:none;opacity:0;transform-origin:center;animation:bring .7s .8s ease-out}
+@keyframes bspin{to{rotate:360deg}}@keyframes bin{from{opacity:0}}@keyframes bdraw{from{stroke-dashoffset:1}}
+@keyframes bpop{50%{scale:1.08}}@keyframes bring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
+#bf.fade{opacity:0;transition:opacity .3s}
+.bh{display:flex;align-items:center;gap:6px;white-space:nowrap}#appointment .bh{font-size:min(5.6vw,2.2rem)}
+.quick{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:20px;background:#F5B301;color:var(--d);font-size:min(2.7vw,13px);font-weight:800;line-height:1.4}.quick svg{width:1.15em;height:1.15em;stroke-width:2.4}
+#book{position:relative}
+#bf .dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#bf .dates .pick{min-height:60px;padding:10px 2px;margin:0;font-size:.85rem;line-height:1.3}
+#bf .dates .pick:disabled{opacity:.4;background:var(--p);cursor:not-allowed}
+#bf .times{grid-template-columns:repeat(4,minmax(0,1fr))}#bf .times .pick{min-height:44px;padding:0 2px;font-size:.8rem;white-space:nowrap}
+#bf .ghost b{font-weight:600;font-size:1.2em;color:var(--d)}
+#book #bok{position:absolute;left:0;right:0;margin:0;animation:bshow .5s ease-out both}@keyframes bshow{from{opacity:0;transform:scale(.95)}}
 </style>
 </head>
 <body>
@@ -340,6 +386,7 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
 #ny .bk.load span{visibility:hidden}#ny .bk.load::after{content:"";position:absolute;left:calc(50% - 8px);top:calc(50% - 8px);width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .5s linear infinite}
 #ny .fg{position:absolute;left:0;top:0;z-index:3;font-size:24px;translate:200px 300px;transition:translate .25s ease-out;pointer-events:none}
 #ny .fg.tap::before{content:"";position:absolute;left:-4px;top:-8px;width:22px;height:22px;border-radius:50%;background:#F5B30199;animation:rip .45s forwards}
+#ny .ch{display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:9.5px;line-height:1.3;white-space:nowrap}#ny .ch.three{grid-template-columns:repeat(3,1fr)}#ny .ch .c{padding:1px 0}#ny .f .cc{margin-right:6px;font-weight:700}#ny .f2 i{margin-right:auto}
 #ny .done{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
 #ny .done b{font-size:18px}#ny .done svg{width:70px;fill:#128c4a;animation:nypop .35s both}
 #ny .done path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:40;animation:draw .4s .15s both}
@@ -371,14 +418,13 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
 <p class="intro">Introducing <em>FREE</em> Appointment Booking</p>
 <p class="sub">Hassle-Free Booking · No Waiting in Line</p>
 <div class="ph" aria-hidden="true"><div class="scr">
-<b class="t">Book Your Visit</b>
-<div class="f f1"><i>Name</i><b></b></div>
-<div class="f f2"><i>Phone No.</i><b></b></div>
-<div class="f f3"><i>Treatment</i><b></b>▾<ul><li>Cleaning</li><li>Tooth Pain</li><li>Root Canal</li></ul></div>
-<span>When can you visit us?</span>
-<div class="g2"><span class="c c1">Monday to Saturday</span><span class="c">Sunday</span></div>
-<div class="g2 d"><div class="f f4"><i>Preferred Date</i><b></b></div><div class="f f5"><i>Preferred Time</i><b></b></div></div>
-<div class="bk"><span>Book Appointment</span><em>FREE</em></div>
+<b class="t">Book Appointment</b>
+<div class="f f1"><i>Patient Name</i><b></b></div>
+<div class="f f2"><span class="cc">🇮🇳 +91</span><i>Phone Number</i><b></b></div>
+<div class="f f3"><i>Treatment</i><b></b></div>
+<div class="f f4"><i>Date</i><b></b></div>
+<div class="f f5"><i>Time</i><b></b></div>
+<div class="bk"><span>Confirm Booking</span></div>
 <span class="fg">👆</span>
 <div class="done"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><b>Booking Done!</b><span>We will call you to confirm 📞</span></div>
 </div></div>
@@ -431,10 +477,11 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
     const set=(q,v)=>{$(q+" b").textContent=v;$(q).classList.add("on")};
     const cap=n=>ny.querySelectorAll(".steps span").forEach((e,i)=>e.classList.toggle("on",i==n));
     const type=(q,v,a,z)=>{if(el>=a&&el<z+300)set(q,v.slice(0,Math.ceil(v.length*Math.min((el-a)/(z-a),1))))};
+    const tmw=new Date(Date.now()+198e5+864e5),day=`Tomorrow, ${"Sun Mon Tue Wed Thu Fri Sat".split(" ")[tmw.getUTCDay()]} ${tmw.getUTCDate()} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[tmw.getUTCMonth()]}`;
     const S=[[100,()=>go(".f1")],[2000,()=>go(".f2")],
-      [3500,()=>{go(".f3");$(".f3").classList.add("open");cap(1)}],[4000,()=>{set(".f3","Tooth Pain");$(".f3").classList.remove("open")}],
-      [4400,()=>{go(".c1");$(".c1").classList.add("sel")}],[5000,()=>{go(".f4");set(".f4","Tomorrow")}],
-      [5600,()=>{go(".f5");set(".f5","10:30 AM")}],[6100,()=>scr.classList.add("free")],
+      [3500,()=>{go(".f3");cap(1)}],[4000,()=>set(".f3","General Checkup")],
+      [5000,()=>{go(".f4");set(".f4",day)}],
+      [5600,()=>{go(".f5");set(".f5","10:00 AM")}],
       [6500,()=>{go(".bk");bk.classList.add("press")}],[6900,()=>{bk.classList.remove("press");bk.classList.add("load")}],
       [8000,()=>{scr.classList.add("ok");cap(2)}]];
     let el=0,prev=null,k=0;
@@ -532,9 +579,125 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
 
 <section id="faq"><span class="tag">FAQ</span><h2>Frequently Asked <u>Questions</u></h2><div id="fq"></div></section>
 
-<section id="appointment"><span class="tag">Book appointment</span><h2>Book Your <u>Visit</u></h2><a class="sos" href="tel:+919488854661" data-call>🚨 Emergency Tooth Pain? Tap to Call</a><p>Fill the form below. We'll call you to confirm your visit shortly.</p><div class="status"></div>
-<iframe class="tally" data-tally-src="https://tally.so/embed/OQ0AVA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="500" title="Book Appointment"></iframe>
-<script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()" onerror="document.querySelector('.tally').src=document.querySelector('.tally').dataset.tallySrc"></script>
+<section id="appointment"><span class="tag">Book appointment</span><h2 class="bh">Book <u>Appointment</u><span class="quick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Just 30 seconds</span></h2><a class="sos" href="tel:+919488854661" data-call>🚨 Emergency Tooth Pain? Tap to Call</a>
+<div id="book"></div>
+<script>
+(()=>{
+/* ===== ALL APPOINTMENT FORM TEXT (translate here) ===== */
+const T={patient:"Patient Details",
+name:"Name",nameHint:"Your full name",phone:"Phone No.",
+treat:"Treatment",treats:["Tooth Pain","Teeth Cleaning","General Checkup","Root Canal (RCT)","Dental Implants"],moreBtn:"More Treatments",
+more:["Cold / Hot Pain","Swelling","Broken Tooth","Bleeding Gums","Misaligned Teeth","Braces / Clear Aligners","Crown / Bridge","Teeth Whitening","Loose Denture","Tooth Filling","Wisdom Tooth Pain","Other"],
+other:"Other Date",search:"Search country or code",code:"Country code",eNum:"Please enter your phone number.",
+date:"Preferred Date",time:"Preferred Time",today:"Today",tomorrow:"Tomorrow",days:"Sun Mon Tue Wed Thu Fri Sat",months:"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+over:"Today's slots are over. Please choose tomorrow.",
+send:"Confirm Booking",sending:"Sending...",note:"No payment now. Our clinic will call you to confirm.",
+eName:"Please enter your name.",ePhone:"Please enter a 10-digit mobile number.",eDate:"Please choose a date.",eTime:"Please choose a time.",
+done:"Booking Received!",call:"We will call you to confirm. For urgent pain, call",again:"Book Another Appointment",fail:"Something went wrong. Please call us:",callBtn:"Call Now"};
+const WEEK=["9:30 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","6:30 PM"],
+SUN=["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM"];
+const box=document.getElementById("book"),tel="tel:"+C.phone.replace(/ /g,"");
+const chip=(v,i="")=>`<button type="button" class="pick" aria-pressed="false" data-v="${v}" ${i}>${v}</button>`;
+box.innerHTML=`<form id="bf" novalidate><span class="lb">${T.patient}</span>
+<label for="bn">${T.name} <i>*</i></label><input id="bn" name="name" autocomplete="name" placeholder="${T.nameHint}"><div class="err"></div>
+<label for="bp">${T.phone} <i>*</i></label><div class="ph91"><button type="button" class="code" aria-label="${T.code}" aria-expanded="false"></button><span class="num-in"><span class="ghost" aria-hidden="true"></span><input id="bp" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national"></span>
+<div class="list" hidden><input type="search" placeholder="${T.search}" aria-label="${T.search}"><ul></ul></div></div><div class="err"></div>
+<span class="lb">${T.treat}</span><div class="set" data-g="treat">${T.treats.map(v=>chip(v)).join("")}<button type="button" class="pick more" aria-expanded="false">${T.moreBtn}</button></div>
+<div class="set sub shut" data-g="treat">${T.more.map(v=>chip(v)).join("")}</div>
+<span class="lb">${T.date} <i>*</i></span><div class="set dates" data-g="date"></div><div class="err"></div>
+<span class="lb">${T.time} <i>*</i></span><div class="set times" data-g="time"></div><div class="err"></div>
+<button class="btn" type="submit">${T.send}</button><small>${T.note}</small></form>`;
+const f=box.firstChild,q=s=>f.querySelector(s),errs=f.querySelectorAll(".err"),sel={treat:T.treats[2],date:"",time:""};
+let picked=false,day="";
+const paint=g=>f.querySelectorAll(`[data-g="${g}"] .pick:not(.more)`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==sel[g]));
+const ist=()=>new Date(Date.now()+198e5); /* clinic time (India) */
+const mins=t=>{const [h,m,p]=t.split(/[: ]/);return (h%12+(p=="PM"?12:0))*60+ +m};
+const slots=(date=sel.date)=>{const n=ist(),list=new Date(date).getUTCDay()?WEEK:SUN;
+  return date==n.toISOString().slice(0,10)?list.filter(t=>mins(t)>n.getUTCHours()*60+n.getUTCMinutes()+60):list};
+const times=()=>{const l=sel.date?slots():[];if(!l.includes(sel.time))sel.time="";
+  q(".times").innerHTML=l.length?l.map(t=>chip(t)).join(""):`<p>${T.over}</p>`;
+  q(".times").querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==sel.time))};
+const iso=d=>d.toISOString().slice(0,10);
+const full=v=>{const d=new Date(v);return `${T.days.split(" ")[d.getUTCDay()]} ${d.getUTCDate()} ${T.months.split(" ")[d.getUTCMonth()]}`};
+const dates=()=>{const now=ist(),over=!slots(iso(now)).length,list=[0,1,2,3,4,5,6].map(i=>iso(new Date(+now+i*864e5))),max=iso(new Date(+now+60*864e5));day=list[0];
+  if(sel.date<day||sel.date>max||over&&sel.date==day)picked=false;
+  if(!picked)sel.date=over?list[1]:day;
+  const custom=!list.includes(sel.date);
+  q(".dates").innerHTML=list.map((v,i)=>{const [w,...dm]=full(v).split(" ");
+    return `<button type="button" class="pick" data-v="${v}" ${i==0&&over?"disabled":""} aria-pressed="${v==sel.date}">${i==0?T.today:i==1?T.tomorrow:w}<small>${i<2?full(v):dm.join(" ")}</small></button>`}).join("")
+    +`<label class="pick other${custom?" on":""}" style="margin:0;color:${custom?"white":"var(--d)"}"><svg aria-hidden="true"><use href="#cal"/></svg>${custom?full(sel.date):T.other}<input type="date" min="${over?list[1]:day}" max="${max}" value="${custom?sel.date:""}" aria-label="${T.other}"></label>`;
+  const inp=q(".other input");
+  inp.onclick=()=>{try{inp.showPicker()}catch(e){}};
+  inp.onchange=()=>{const v=inp.value;if(!v||v<inp.min||v>max)return;choose(v)};
+  times()};
+const choose=v=>{sel.date=v;sel.time="";picked=true;errs[2].textContent="";dates()};
+paint("treat");dates();
+setInterval(()=>{if(iso(ist())!=day||sel.date==day&&!slots().length)dates();else if(sel.date==day)times()},60000);
+/* phone: country code + _____ _____ mask */
+const CC="IN91 AF93 AL355 DZ213 AS1684 AD376 AO244 AI1264 AG1268 AR54 AM374 AW297 AU61 AT43 AZ994 BS1242 BH973 BD880 BB1246 BY375 BE32 BZ501 BJ229 BM1441 BT975 BO591 BA387 BW267 BR55 IO246 VG1284 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 KY1345 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CK682 CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 DM1767 DO1809 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FK500 FO298 FJ679 FI358 FR33 GF594 PF689 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1473 GP590 GU1671 GT502 GG44 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 ID62 IR98 IQ964 IE353 IM44 IL972 IT39 JM1876 JP81 JE44 JO962 KZ7 KE254 KI686 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 YT262 MX52 FM691 MD373 MC377 MN976 ME382 MS1664 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 NU683 NF672 KP850 MK389 MP1670 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1787 QA974 RE262 RO40 RU7 RW250 BL590 SH290 KN1869 LC1758 MF590 PM508 VC1784 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SX1721 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TK690 TO676 TT1868 TN216 TR90 TM993 TC1649 TV688 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VA379 VE58 VN84 VI1340 WF681 YE967 ZM260 ZW263".split(" ");
+let names;try{names=new Intl.DisplayNames(["en"],{type:"region"})}catch(e){}
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const lands=CC.map(x=>({id:x.slice(0,2),dial:"+"+x.slice(2),name:names?names.of(x.slice(0,2)):x.slice(0,2)}));
+let land=lands[0],last="";
+const bp=q("#bp"),list=q(".list"),find=q(".list input"),codeBtn=q(".code");
+const num=()=>bp.value.replace(/\D/g,""),max=()=>land.id=="IN"?10:15,okNum=()=>land.id=="IN"?num().length==10:num().length>=5;
+const clean=d=>{if(land.id=="IN"&&d.length>10){d=d.replace(/^0+/,"");if(d.length==12&&d.startsWith("91"))d=d.slice(2)}return d};
+const show=(d,pos=d.length)=>{last=d;bp.value=d.length>5?d.slice(0,5)+" "+d.slice(5):d;const at=pos>5?pos+1:pos;
+  if(document.activeElement==bp)bp.setSelectionRange(at,at);
+  q(".ghost").innerHTML=`<i>${bp.value}</i>${"_____ _____".slice(bp.value.length)}`;if(okNum())errs[1].textContent=""};
+const setLand=l=>{land=l;codeBtn.textContent=`${flag(l.id)} ${l.dial}`;show(num().slice(0,max()))};
+const open=v=>{list.hidden=!v;codeBtn.setAttribute("aria-expanded",v);if(v){find.value="";fill()}};
+const fill=()=>{const k=find.value.trim().toLowerCase();q(".list ul").innerHTML=lands.filter(l=>(l.name+" "+l.dial).toLowerCase().includes(k)).map(l=>`<li><button type="button" data-c="${l.id}">${flag(l.id)} ${l.name} ${l.dial}</button></li>`).join("")};
+codeBtn.onclick=()=>open(list.hidden);find.oninput=fill;
+find.onkeydown=e=>{if(e.key=="Enter")e.preventDefault();if(e.key=="Escape")open(false)};
+q(".list ul").onmousedown=e=>e.preventDefault(); /* keeps the keyboard from moving the list before the tap lands */
+q(".list ul").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();setLand(lands.find(l=>l.id==b.dataset.c));open(false);find.blur()};
+document.addEventListener("click",e=>{if(!e.target.closest("#bf .ph91"))open(false)});
+bp.oninput=()=>{let pos=bp.value.slice(0,bp.selectionStart).replace(/\D/g,"").length,d=clean(num());
+  if(d.length>max()){pos=Math.max(0,pos-(d.length-last.length));d=last}show(d,Math.min(pos,d.length))};
+bp.onpaste=e=>{e.preventDefault();const t=e.clipboardData.getData("text").replace(/\D/g,""),a=bp.value.slice(0,bp.selectionStart).replace(/\D/g,""),z=bp.value.slice(bp.selectionEnd).replace(/\D/g,"");
+  show(clean(a+t+z).slice(0,max()))};
+setLand(land);
+q("#bn").oninput=e=>{if(e.target.value.trim())errs[0].textContent=""};
+f.onclick=e=>{const b=e.target.closest("button.pick");if(!b)return;const m=q(".more");
+  if(b==m){const shut=q(".sub").classList.toggle("shut");m.setAttribute("aria-expanded",!shut);return}
+  const g=b.parentNode.dataset.g;
+  if(g=="date"){choose(b.dataset.v);return}
+  sel[g]=g=="treat"&&sel[g]==b.dataset.v?"":b.dataset.v;paint(g);
+  if(g=="treat")m.classList.toggle("has",T.more.includes(sel.treat));
+  if(g=="time")errs[3].textContent=""};
+let ac;
+const chime=()=>{try{[[880,0],[1318.5,.16]].forEach(([hz,at])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.7+at;
+  o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55)})}catch(e){}};
+const card=(id,html)=>{const d=document.createElement("div");d.id=id;d.setAttribute("role","status");d.innerHTML=html;box.append(d);if(id!="bok")d.scrollIntoView({block:"center",behavior:"smooth"});return d};
+const call=`<a href="${tel}">${C.phone}</a>`;
+f.onsubmit=async e=>{e.preventDefault();const btn=q(".btn");if(btn.disabled)return;
+  const name=q("#bn").value.trim(),phone=`${land.dial} ${num()}`;times();
+  const bad=[!name&&T.eName,!okNum()&&(land.id=="IN"?T.ePhone:T.eNum),!sel.date&&T.eDate,!sel.time&&T.eTime];
+  errs.forEach((x,i)=>x.textContent=bad[i]||"");
+  const first=bad.findIndex(Boolean);if(first>-1){errs[first].scrollIntoView({block:"center",behavior:"smooth"});return}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch(e){}
+  document.getElementById("bfail")?.remove();
+  const when=`${full(sel.date)}, ${sel.time}`;
+  btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${T.sending}`;
+  try{
+    if(C.formEndpoint){const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),20000);
+      const res=await fetch(C.formEndpoint,{method:"POST",signal:stop.signal,body:new URLSearchParams({name,phone,treatment:sel.treat,date:sel.date,time:sel.time})});
+      clearTimeout(tm);if(!res.ok)throw 0}
+    else await new Promise(ok=>setTimeout(ok,800)); /* preview: nothing is sent */
+    f.classList.add("fade");await new Promise(ok=>setTimeout(ok,300));f.style.visibility="hidden";
+    const d=card("bok",`<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring" cx="26" cy="26" r="24"/><circle class="c" cx="26" cy="26" r="24" pathLength="1"/><circle class="disc" cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg><h3>${T.done}</h3><p><b></b><br>${when}</p><p>${T.call} ${call}.</p><button type="button" class="btn line">${T.again}</button>`);
+    d.querySelector("b").textContent=name;chime();
+    const top=box.getBoundingClientRect().top; /* sit where the person is looking, inside the form's space */
+    d.style.top=Math.max(0,Math.min((innerHeight-d.offsetHeight)/2-top,box.offsetHeight-d.offsetHeight))+"px";
+    d.querySelector("button").onclick=()=>{d.remove();f.reset();Object.assign(sel,{treat:T.treats[2],date:"",time:""});picked=false;
+      paint("treat");q(".more").classList.remove("has");q(".more").setAttribute("aria-expanded",false);q(".sub").classList.add("shut");land=lands[0];setLand(land);show("");
+      f.style.visibility="";f.classList.remove("fade");dates()};
+  }catch(e){card("bfail",`<p>${T.fail} ${call}</p><a class="btn" href="${tel}">${T.callBtn}</a>`)}
+  btn.disabled=false;btn.textContent=T.send};
+})();
+</script>
 <div class="wafall"><small>Form not loading?</small><a data-wa="I want to book an appointment."><svg class="wai" aria-hidden="true"><use href="#wa"/></svg>Book on WhatsApp Easily</a></div>
 <div class="trio"><span><svg><use href="#ok"/></svg>Quick Confirmation</span><span><svg><use href="#cal"/></svg>On-Time Care</span><span><svg><use href="#user"/></svg>Trusted Dentists</span></div></section>
 
@@ -679,182 +842,4 @@ let r=0,timer,x0;
 function review(i,full){
   r=(i+R.length)%R.length;
   const [n,t]=R[r];
-  $("#slide").innerHTML=`<b style="color:#4285f4;font-size:1.4rem">G</b> <b>${n}</b><div class="stars">★★★★★</div><p>${full?t:t.slice(0,110)+"… "}</p>${full?"":'<button class="btn line">Read more</button>'}`;
-  const more=$("#slide button"); if(more)more.onclick=()=>{stop();review(r,true)};
-  $("#dots").innerHTML=R.map((_,k)=>`<button class="dot ${k==r?"on":""}" aria-label="Review ${k+1}"></button>`).join("");
-  $$(".dot").forEach((d,k)=>d.onclick=()=>{stop();review(k)});
-}
-const stop=()=>clearInterval(timer), play=()=>{stop();timer=setInterval(()=>review(r+1),4000)};
-review(0); play();
-const sl=$("#slide");
-sl.onpointerdown=e=>{stop();x0=e.clientX};
-sl.onpointerup=e=>{const dx=e.clientX-x0;if(Math.abs(dx)>40)review(r+(dx<0?1:-1))};
-sl.onmouseenter=stop; sl.onmouseleave=play;
-
-/* Menu, footer links, back to top, active bottom item */
-const L=[["home","Home"],["services","Services"],["about","About"],["gallery","Gallery"],["reviews","Reviews"],["faq","FAQ"],["appointment","Appointment"],["contact","Contact"]].map(([h,n])=>`<a href="#${h}">${n}</a>`).join("");
-$("#menu").innerHTML=L; $("#links").innerHTML=L;
-function menu(o){$("#menu").hidden=!o;$("#mb").setAttribute("aria-expanded",o)}
-$("#mb").onclick=()=>menu($("#menu").hidden);
-$("#menu").addEventListener("click",e=>{
-  const a=e.target.closest("a[href^='#']");
-  if(!a)return;
-  menu(false);
-  if(a.hash==="#home"){
-    e.preventDefault();
-    window.scrollTo({top:0,behavior:"smooth"});
-    setHash("#home");
-  }
-});
-const setHash=h=>{try{history.replaceState(null,"",h)}catch(e){}};   /* previews block this */
-function goHome(e){e.preventDefault();menu(false);window.scrollTo({top:0,behavior:"smooth"});setHash("#home")}
-$("header .logo").addEventListener("click",goHome);
-$(".bottom a[href='#home']").addEventListener("click",goHome);
-$$(".bottom a[href='#services'],.bottom a[href='#appointment']").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();menu(false);$(a.hash).scrollIntoView({behavior:"smooth"});setHash(a.hash)}));
-function scrolled(){
-  const line=innerHeight*.45, at=id=>{const b=$(id).getBoundingClientRect();return b.top<line&&b.bottom>line};
-  let cur=at("#home")||scrollY<300?"home":at("#services")?"services":$("#appointment").getBoundingClientRect().top<line?"appointment":"";
-  $$(".bottom a[href^='#']").forEach(a=>a.classList.toggle("on",a.hash=="#"+cur));
-}
-addEventListener("scroll",scrolled,{passive:true}); scrolled();
-
-/* Doctors: swipe row and dots */
-(()=>{
-  const row=$("#docs"), cards=[...row.children], dots=$("#team .ddots");
-  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const max=()=>row.scrollWidth-row.clientWidth;
-  const go=i=>row.scrollTo({left:Math.min(cards[i].offsetLeft-cards[0].offsetLeft,max()),behavior:calm?"auto":"smooth"});
-  cards.forEach((c,i)=>{
-    const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Show doctor "+(i+1));
-    d.onclick=()=>go(i);dots.append(d);
-  });
-  const mark=()=>{const n=max()>0?Math.round(row.scrollLeft/max()*(cards.length-1)):0;[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==n))};
-  row.addEventListener("scroll",mark,{passive:true});
-  mark();
-})();
-
-/* Save Contact (vCard) */
-$("#vcf").onclick=()=>{
-  const card=["BEGIN:VCARD","VERSION:3.0","N:;Thangam Dental Clinic;;;","FN:Thangam Dental Clinic","ORG:Thangam Dental Clinic",
-  "TEL;TYPE=WORK,VOICE:"+C.phone.replace(/\s/g,""),
-  "ADR;TYPE=WORK:;;41\\, Gangatharapuram\\, Anna Nagar\\, Behind Vadakarai Murugan Temple;Aranthangi;Tamil Nadu;614616;India","END:VCARD"].join("\r\n");
-  const text=card+"\r\n", a=document.createElement("a");
-  let blob="";
-  try{blob=URL.createObjectURL(new Blob([text],{type:"text/vcard;charset=utf-8"}))}catch(e){}
-  a.href=blob||"data:text/vcard;charset=utf-8,"+encodeURIComponent(text);
-  a.download="Thangam-Dental-Clinic.vcf";document.body.append(a);a.click();a.remove();
-  if(blob)setTimeout(()=>URL.revokeObjectURL(blob),4000);
-  toast("Contact saved");
-};
-/* Share, or copy the link */
-let tt;
-const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
-const copy=async u=>{
-  try{await navigator.clipboard.writeText(u)}catch(e){
-    const t=document.createElement("textarea");t.value=u;document.body.append(t);t.select();
-    const ok=document.execCommand("copy");t.remove();if(!ok)return toast("Could not copy link");
-  }
-  toast("Link copied");
-};
-$$(".share").forEach(b=>b.onclick=async()=>{
-  const url=location.href.split("#")[0];
-  if(navigator.share){try{await navigator.share({title:"Thangam Dental Clinic, Aranthangi",text:"Trusted dental care in Aranthangi since 2011",url});return}catch(e){if(e.name=="AbortError")return}}
-  copy(url);
-});
-
-/* Scroll animations: content is hidden only if this code runs */
-if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches){
-  const io=new IntersectionObserver(list=>list.filter(e=>e.isIntersecting).forEach((e,i)=>{
-    const el=e.target; io.unobserve(el);
-    setTimeout(()=>{
-      el.classList.replace("rv","seen");
-      if(el.dataset.n){
-        const end=+el.dataset.n, dec=end%1?1:0, start=performance.now();
-        const step=now=>{const k=Math.min((now-start)/900,1);el.textContent=(end*k).toLocaleString("en-IN",{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(step)};
-        requestAnimationFrame(step);
-      }
-    },i*110);
-  }),{threshold:.15});
-  $$("main h2,main .tag,.card,.chip,.gallery img,details,[data-n]").filter(e=>e.id!="slide"&&!e.classList.contains("doc")).forEach(e=>{e.classList.add("rv");io.observe(e)});
-}
-
-/* Google schema, built from the config */
-const spec=(days,h)=>h.length?[{"@type":"OpeningHoursSpecification",dayOfWeek:days,opens:h[0],closes:h[1]}]:[];
-const data={"@context":"https://schema.org","@type":"Dentist",name:"Thangam Dental Clinic",telephone:C.phone,url:"https://thangamdental.in/",image:"https://thangamdental.in/clinic.jpg",
-address:{"@type":"PostalAddress",streetAddress:"41, Gangatharapuram, Anna Nagar, Behind Vadakarai Murugan Temple",addressLocality:"Aranthangi",addressRegion:"Tamil Nadu",postalCode:"614616",addressCountry:"IN"},
-openingHoursSpecification:[...spec(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],C.weekday),...spec(["Sunday"],C.sunday)]};
-if(+C.reviewCount)data.aggregateRating={"@type":"AggregateRating",ratingValue:C.rating,reviewCount:C.reviewCount};
-const j=document.createElement("script");j.type="application/ld+json";j.textContent=JSON.stringify(data);document.head.append(j);
-</script>
-<div id="toast" role="status" hidden></div>
-
-<!-- PWA: iPhone instruction, shown only when "Install App" is tapped -->
-<div id="ios" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>Tap Share, then Add to Home Screen</span><button type="button" aria-label="Close">✕</button></div>
-
-<script>
-/* PWA: install from the hamburger menu only */
-(()=>{
-  const item=document.createElement("button"), tip=document.getElementById("ios");
-  item.type="button"; item.id="install"; item.hidden=true;
-  item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install App';
-  document.getElementById("menu").append(item);
-
-  const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-  const ua=navigator.userAgent;
-  const iosSafari=(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))
-    && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV/.test(ua);
-  let prompt=null;
-
-  /* Floating pill: every visit, hides after SHOW_MS, returns when the visitor comes back */
-  const SHOW_MS=10000, pill=document.createElement("button");
-  pill.type="button"; pill.id="pill"; pill.hidden=true; pill.innerHTML="<b>Install App</b>";
-  document.body.append(pill);
-  let timer, declined=false;
-  const place=()=>{ /* centre the pill exactly above the WhatsApp button */
-    const w=document.querySelector(".bottom a.g"), r=w&&w.getBoundingClientRect();
-    if(!r||!r.width||pill.hidden)return;
-    const W=document.documentElement.clientWidth, n=pill.offsetWidth;
-    pill.style.right=Math.max(6,Math.min(W-n-6,W-(r.left+r.width/2)-n/2))+"px";
-    pill.style.bottom=(innerHeight-w.parentElement.getBoundingClientRect().top+8)+"px";
-  };
-  addEventListener("resize",place);
-  const gone=()=>{clearTimeout(timer);pill.hidden=true};
-  const offer=()=>{
-    if(document.getElementById("ny")){addEventListener("nydone",offer,{once:true});return}
-    if(installed||declined)return;
-    clearTimeout(timer);pill.className="";pill.hidden=false;place();
-    timer=setTimeout(()=>{pill.className="bye";timer=setTimeout(gone,700)},SHOW_MS);
-  };
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)offer()});
-
-  item.hidden=installed;
-  setTimeout(offer,0);
-
-  /* Android/Chrome: stop the automatic banner and keep the event for later */
-  addEventListener("beforeinstallprompt",e=>{
-    e.preventDefault();
-    if(installed)return;
-    prompt=e; declined=false; item.hidden=false; offer();
-  });
-
-  item.onclick=pill.onclick=async()=>{
-    gone();
-    menu(false);
-    if(prompt){
-      const p=prompt; prompt=null; declined=true; item.hidden=true; /* each event works once */
-      p.prompt();
-      await p.userChoice; /* accepted or dismissed: we never ask again on our own */
-    }else{ /* no install dialog available: show the steps */
-      tip.querySelector("span").textContent=iosSafari?"Tap Share, then Add to Home Screen":/iPhone|iPad/.test(ua)?"Open this site in Safari, then Add to Home Screen":"In Chrome, tap ⋮ then Install app. Already installed? Open it from your home screen.";
-      tip.hidden=false;
-    }
-  };
-  tip.querySelector("button").onclick=()=>tip.hidden=true;
-  addEventListener("appinstalled",()=>{prompt=null;declined=true;item.hidden=true;tip.hidden=true;gone()});
-})();
-
-if("serviceWorker" in navigator)
-  addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(console.warn));
-</script>
-</body>
-</html>
+  $("#slide").innerHTML=`<b style="color:#4285f4;font-size:1.4rem">G</b> <b>${n}</b><div class="st
