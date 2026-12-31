@@ -164,9 +164,9 @@ footer{border-top:1px solid #cde}footer a{display:inline-flex;align-items:center
 .bottom a.on{color:var(--t);background:var(--p);border-radius:12px}.bottom a.g{color:var(--w)}
 .float{position:fixed;right:14px;z-index:7;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--w);color:#fff;animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #128c4a88}70%{box-shadow:0 0 0 14px #128c4a00}100%{box-shadow:0 0 0 0 #128c4a00}}
-.rv{opacity:0;translate:0 24px}
+.rv{opacity:1}
 .rv,.seen{transition:opacity .7s ease-out,translate .7s ease-out,transform .3s}
-.seen{opacity:1;translate:0}
+.seen{opacity:1;animation:up .7s ease-out backwards}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery,.videos{grid-template-columns:repeat(3,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}}
 @media(max-width:699px){.videos{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -842,4 +842,4 @@ let r=0,timer,x0;
 function review(i,full){
   r=(i+R.length)%R.length;
   const [n,t]=R[r];
-  $("#slide").innerHTML=`<b style="color:#4285f4;font-size:1.4rem">G</b> <b>${n}</b><div class="st
+  $("#slide").innerHTML=`<b style="color:#4285f4;font-size:1.4rem">G</b> <b>${n}</b><div cl
