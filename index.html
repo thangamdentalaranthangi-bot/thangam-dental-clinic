@@ -94,20 +94,16 @@ header{position:sticky;top:0;z-index:5;background:var(--t);display:flex;align-it
 #ios{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:380px;margin:auto;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 16px;background:#027472;color:#fff;border-radius:16px;box-shadow:0 8px 24px #0003;font-size:.92rem}
 #ios span{flex:1}#ios button{width:36px;height:36px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
 #install[hidden],#ios[hidden],#pill[hidden]{display:none}
-/* PWA: header pill, white centre with a moving teal glow on all sides */
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-#pill{position:relative;isolation:isolate;flex:none;margin-right:auto;height:34px;padding:0 13px;border:0;border-radius:20px;cursor:pointer;white-space:nowrap;font:600 .82rem Figtree,system-ui,sans-serif;color:#05404f;background:conic-gradient(from var(--a),#c9fbfb,#1e9aa6,#7fe3e6,#fff,#0b8091,#5fd0d6,#c9fbfb);animation:pin .7s cubic-bezier(.2,1.5,.4,1),spin 2.8s linear infinite,glow 1.8s ease-in-out infinite}
-#pill::before{content:"";position:absolute;inset:4px;border-radius:inherit;background:#fff;filter:blur(3px);z-index:-1}
-#pill.bye{pointer-events:none;animation:spin 1s linear infinite,pout .8s ease-in forwards}
-@keyframes spin{to{--a:360deg}}
-@keyframes glow{0%,100%{box-shadow:0 0 7px 1px #b9f6f8aa}50%{box-shadow:0 0 15px 4px #d9fdfd}}
-@keyframes pin{from{opacity:0;transform:scale(.3)}}
-@keyframes pout{35%{transform:scale(1.14);box-shadow:0 0 24px 9px #c9fbfb}to{opacity:0;transform:scale(.2);filter:blur(7px);box-shadow:0 0 30px 14px #7fe3e600}}
-header:has(#pill) .logo svg{transition:height .4s}
-@media(max-width:430px){header:has(#pill:not([hidden])) .logo svg{height:42px}}
-@media(max-width:385px){header:has(#pill:not([hidden])) .logo svg{height:36px}}
-@media(max-width:345px){#pill{display:none}}
-@media(prefers-reduced-motion:reduce){#pill,#pill.bye{animation:none}#pill.bye{display:none}}
+/* PWA: floating Install pill above the bottom bar */
+#pill{position:fixed;left:50%;translate:-50% 0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:8;min-width:max(40vw,150px);height:46px;padding:0 22px;border:2px solid #7fe3e6;border-radius:30px;overflow:hidden;white-space:nowrap;cursor:pointer;background:#fff;color:#05404f;font:600 1.05rem Figtree,system-ui,sans-serif;box-shadow:0 6px 22px #05404f40,0 0 18px #7fe3e6cc;animation:rise .8s cubic-bezier(.2,1.4,.4,1)}
+#pill::before,#pill::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-68%;height:140%;filter:blur(8px);background:radial-gradient(30% 45% at 25% 50%,#0b8091cc,#0000),radial-gradient(30% 45% at 75% 50%,#1e9aa6cc,#0000);animation:wave 2s ease-in-out infinite alternate}
+#pill::after{background:radial-gradient(32% 48% at 50% 50%,#5fd0d6,#0000);animation-duration:1.4s;animation-direction:alternate-reverse}
+#pill b{position:relative;z-index:1;font-weight:600}
+#pill.bye{transition:.7s;opacity:0;transform:translateY(60px) scale(.7)}
+@keyframes wave{from{transform:translate(-16%,16%)}to{transform:translate(16%,-8%)}}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.6)}}
+@media(min-width:700px){#pill{min-width:320px;height:62px;font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){#pill,#pill::before,#pill::after{animation:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:30px;border:2px solid var(--t);background:var(--t);color:#fff;font:600 1rem Figtree,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #05404f33}
 .btn:active,.chip:active{transform:scale(.96)}
@@ -277,6 +273,93 @@ img.ph{background:#e1f3f4!important;border:2px dashed #0b8091;border-radius:16px
 </style>
 </head>
 <body>
+<!-- ===== NEW YEAR 2027 INTRO : START (to remove, delete from here down to END) ===== -->
+<style>
+#ny{position:fixed;inset:0;z-index:100;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:#fff;text-align:center;background:radial-gradient(circle at 50% 42%,#05404fa6,#021f27d9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);touch-action:none;user-select:none;clip-path:circle(150% at 50% 100%);transition:clip-path .9s ease-in-out}
+#ny.out{clip-path:circle(0 at 50% 100%);pointer-events:none}
+#ny canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#ny section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;padding:40px 18px 20px;transition:transform .7s,opacity .7s,visibility .7s}
+#ny section+section{background:linear-gradient(165deg,#0b8091,#1e9aa6 45%,#05404f);transform:translateY(100%);opacity:0;visibility:hidden}
+#ny.two section{transform:translateY(-30%);opacity:0;visibility:hidden}
+#ny.two section+section{transform:none;opacity:1;visibility:visible}
+#ny h2,#ny h3,#ny p{margin:0;line-height:1.15}
+#ny .gold{background:linear-gradient(100deg,#d4a12a,#fff3bd,#e9b93f,#fff8d6,#d4a12a) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nyshine 3s linear infinite;filter:drop-shadow(0 3px 10px #0008)}
+#ny h2{font-size:min(14vw,9vh,80px);font-weight:700;animation:nyshine 3s linear infinite,nypop 1s .2s both}
+#ny .yr{font-size:min(30vw,19vh,180px);font-weight:800;animation:nyshine 3s linear infinite,nypop 1s .8s both}
+#ny .wish{font-size:1.35rem;font-weight:600;animation:nypop 1s 1.5s both}
+#ny button{border:0;background:none;color:#fff;font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer}
+#ny .go{position:absolute;bottom:4vh;display:grid;justify-items:center;animation:nybob 1.2s ease-in-out infinite}
+#ny .go i{font-style:normal;font-size:2.4rem;line-height:.8;color:#ffe9a3}
+#ny .skip{position:absolute;top:12px;right:12px;z-index:3;padding:6px 14px;border:1px solid #fff6;border-radius:20px;font-size:.85rem}
+#ny .tdlogo{width:min(230px,62vw);height:auto}
+#ny h3{font-size:min(10vw,6vh,52px);font-weight:700}
+#ny ul{list-style:none;margin:0;padding:0;display:grid;gap:1.1vh;width:min(100%,360px)}
+#ny li{padding:min(1.3vh,11px) 14px;border-radius:30px;background:#fff;color:#05404f;font-weight:600;font-size:.95rem;box-shadow:0 0 14px #7fe3e680}
+#ny li::before{content:"✓ ";color:#1e9aa6}
+#ny.two li{animation:nyin .6s both}
+#ny li:nth-child(2){animation-delay:.5s!important}#ny li:nth-child(3){animation-delay:1s!important}#ny li:nth-child(4){animation-delay:1.5s!important}#ny li:nth-child(5){animation-delay:2s!important}
+#ny .enter{position:relative;overflow:hidden;background:#05404f;border:2px solid #ffe9a3;border-radius:30px;padding:12px 38px;font-size:1.1rem}
+#ny .enter::before{content:"";position:absolute;inset:0;background:#d4a12a66;transform-origin:left;transform:scaleX(0)}
+#ny.two .enter::before{animation:nyfill 12s linear forwards}
+@keyframes nyshine{to{background-position:-200%}}
+@keyframes nypop{from{opacity:0;scale:.4}}
+@keyframes nybob{50%{translate:0 -10px}}
+@keyframes nyin{from{opacity:0;translate:-60px 0}}
+@keyframes nyfill{to{transform:scaleX(1)}}
+</style>
+<div id="ny" role="dialog" aria-label="Happy New Year 2027">
+<canvas></canvas>
+<button type="button" class="skip">Skip</button>
+<section>
+<h2 class="gold">Happy<br>New Year</h2>
+<p class="gold yr">2027</p>
+<p class="wish">New Year, New Smile ✨</p>
+<button type="button" class="go"><i>⌃</i>Swipe up to open</button>
+</section>
+<section>
+<svg class="tdlogo" viewBox="0.6 0.7 1099.1 320.2" role="img" aria-label="Thangam Dental Clinic"><use href="#tdlogo"/></svg>
+<p>Proudly introducing</p>
+<h3 class="gold">Our New Website</h3>
+<p>For the first time, we are online for you</p>
+<ul><li>Free online appointment booking</li><li>One-tap WhatsApp and Call</li><li>All our treatments in one place</li><li>Real clinic photos and patient reviews</li><li>Install it like an app</li></ul>
+<p><b>15+ years of trusted care, since 2011</b></p>
+<button type="button" class="enter">Tap to Enter</button>
+</section>
+</div>
+<script>
+(()=>{
+  const ny=document.getElementById("ny");
+  const END=new Date("2027-02-01T00:00:00+05:30"); /* intro switches itself off from this date */
+  if(Date.now()>=END){ny.remove();return}
+  const root=document.documentElement; root.style.overflow="hidden";
+  const cv=ny.querySelector("canvas"),x=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W,H,P=[],raf,timer,y0,step=1,last=0,t=0,over=false;
+  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
+  const C=["#ffd76a","#fff2b8","#f5b83d","#7fe3e6","#fff","#ff8a5c"];
+  const burst=(px,py,n,v,dir,spread)=>{const c=C[Math.random()*C.length|0];for(let i=0;i<n;i++){const a=dir+(Math.random()-.5)*spread,s=v*(.35+Math.random()*.65);P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}};
+  const sides=()=>{burst(0,H*.82,50,14,-1.05,.7);burst(W,H*.82,50,14,-2.09,.7)};
+  const draw=()=>{
+    if(t%(step==1?24:80)==0)burst(W*(.15+Math.random()*.7),H*(.1+Math.random()*.5),70,6,0,6.29);
+    if(step==1&&t%90==10)sides();
+    t++;
+    x.globalCompositeOperation="destination-out";x.globalAlpha=1;x.fillStyle="rgba(0,0,0,.2)";x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";x.lineWidth=2.5;x.lineCap="round";
+    P=P.filter(p=>p.l>0);
+    for(const p of P){const ox=p.x,oy=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.08;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.strokeStyle=p.c;x.beginPath();x.moveTo(ox,oy);x.lineTo(p.x,p.y);x.stroke()}
+    raf=requestAnimationFrame(draw);
+  };
+  if(!calm)draw();
+  const done=()=>{if(over)return;over=true;clearTimeout(timer);ny.classList.add("out");root.style.overflow="";setTimeout(()=>{cancelAnimationFrame(raf);ny.remove();dispatchEvent(new Event("nydone"))},900)};
+  const next=()=>{step=2;clearTimeout(timer);ny.classList.add("two");sides();timer=setTimeout(done,12000)}; /* page 2 stays 12s */
+  const act=()=>{if(Date.now()-last<700)return;last=Date.now();step==1?next():done()};
+  ny.onclick=e=>e.target.closest(".skip")?done():act();
+  ny.onpointerdown=e=>y0=e.clientY;
+  ny.onpointerup=e=>{if(y0-e.clientY>40)act()};
+  timer=setTimeout(next,8000); /* page 1 stays 8s */
+})();
+</script>
+<!-- ===== NEW YEAR 2027 INTRO : END ===== -->
+
 <svg hidden xmlns="http://www.w3.org/2000/svg">
 <symbol id="tooth" viewBox="0 0 24 24"><path d="M12 5C9 2 3 3 4 9c.3 3 2 4 2.5 8 .5 5 3 5 3.5 0 .3-3 3.7-3 4 0 .5 5 3 5 3.5 0 .5-4 2.2-5 2.500-8 1-6-5-7-8-4z"/></symbol>
 <symbol id="clean" viewBox="0 0 24 24"><path d="M3 15h18v4H3zM13 15V8m3 7V8m3 7V8M6 3v6M3 6h6"/></symbol>
@@ -623,22 +706,19 @@ const j=document.createElement("script");j.type="application/ld+json";j.textCont
     && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV/.test(ua);
   let prompt=null;
 
-  /* Header pill: appears once per visit, stays 8 seconds, then animates away */
-  const SHOW_MS=8000, pill=document.createElement("button");
-  pill.type="button"; pill.id="pill"; pill.hidden=true; pill.textContent="Install App";
-  document.querySelector("header .logo").after(pill);
-  let used=false, timer;
+  /* Floating pill: every visit, hides after SHOW_MS, returns when the visitor comes back */
+  const SHOW_MS=10000, pill=document.createElement("button");
+  pill.type="button"; pill.id="pill"; pill.hidden=true; pill.innerHTML="<b>Install App</b>";
+  document.body.append(pill);
+  let timer;
   const gone=()=>{clearTimeout(timer);pill.hidden=true};
-  const bye=()=>{pill.classList.add("bye");timer=setTimeout(gone,800)};
   const offer=()=>{
-    try{if(sessionStorage.getItem("pill"))return}catch(e){}
-    if(used)return; used=true;
-    setTimeout(()=>{
-      if(item.hidden)return;
-      pill.hidden=false; timer=setTimeout(bye,SHOW_MS);
-      try{sessionStorage.setItem("pill","1")}catch(e){}
-    },1200);
+    if(document.getElementById("ny")){addEventListener("nydone",offer,{once:true});return}
+    if(item.hidden)return;
+    clearTimeout(timer);pill.className="";pill.hidden=false;
+    timer=setTimeout(()=>{pill.className="bye";timer=setTimeout(gone,700)},SHOW_MS);
   };
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)offer()});
 
   if(!installed&&iosSafari){item.hidden=false;offer()}
 
